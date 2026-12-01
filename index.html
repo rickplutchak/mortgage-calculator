@@ -55,6 +55,14 @@ button:hover{filter:brightness(1.08)}
 .footer strong{color:#eee;font-weight:500}
 @media(max-width:760px){.wrap{padding:30px 14px 45px}.calculator{grid-template-columns:1fr}.panel{padding:22px}.fields{gap:12px}}
 @media(max-width:390px){.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.panel{padding:18px}}
+
+.top-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:22px auto 0;max-width:1160px}
+.top-nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:1px solid #8b7449;border-radius:999px;padding:9px 15px;text-decoration:none;color:#e4cc96;font-size:14px;transition:background .2s,color .2s,box-shadow .2s,transform .2s}
+.top-nav a:last-child{background:#c9aa6b;color:#101010;font-weight:700}
+.top-nav a[aria-current=page]{border-color:#e4cc96;background:#30291d}
+.top-nav a:hover,.top-nav a:focus-visible{background:#e4cc96;color:#101010;box-shadow:0 0 14px #c9aa6b88;transform:translateY(-2px)}
+.top-nav a:focus-visible{outline:2px solid white;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.top-nav a{transition:none;transform:none}}
 </style>
 </head>
 <body>
@@ -62,6 +70,7 @@ button:hover{filter:brightness(1.08)}
   <a class="brand" href="https://monepro.com/" aria-label="Monepro home">
     <img class="signature" src="https://rickplutchak.github.io/monepro-website/assets/monepro-signature-logo.png" alt="Rick Plutchak, Monepro">
   </a>
+<nav class="top-nav" aria-label="Main navigation"><a href="https://monepro.com/">Home</a><a aria-current="page" href="./">Mortgage Calculator</a><a href="https://monepro.com/#solutions">Loan Solutions</a><a href="https://monepro.com/#faqs">FAQ</a><a href="https://rickplutchak.github.io/California-Conforming-Loan-limits/">2027 Conforming Limits</a><a href="https://rickplutchak.github.io/Reviews/reviews.html">Client Reviews</a><a href="https://rickplutchak.zipforhome.com/">Apply / Client Login</a></nav>
 </header>
 <main class="wrap">
   <section class="intro">
