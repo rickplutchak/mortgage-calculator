@@ -32,14 +32,13 @@ h1{font-family:"Manrope",sans-serif;font-weight:400;font-size:clamp(30px,4vw,42p
 label{display:block;color:#d4d4d4;font-size:12px;margin-bottom:7px}
 input,select{width:100%;min-height:46px;background:#080808;border:1px solid #414141;border-radius:6px;color:#fff;padding:10px 12px;font-size:16px}
 input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
-button{width:100%;min-height:48px;margin-top:20px;border:1px solid #e0d2b5;border-radius:6px;background:linear-gradient(110deg,#d9c9a7,#b7a27a);color:#111;font-weight:700;letter-spacing:.5px;font-size:14px;cursor:pointer}
+button{width:100%;min-height:48px;margin-top:20px;border:1px solid #b9d8ec;border-radius:6px;background:linear-gradient(110deg,#b9d8ec,#91bddb);color:#101820;font-weight:700;letter-spacing:.5px;font-size:14px;cursor:pointer}
 button:hover{filter:brightness(1.08)}
 .error{min-height:20px;color:#f1a6a6;font-size:13px;margin-top:9px}
 .result-panel{display:flex;flex-direction:column;align-items:center;text-align:center}
 .result-panel h2{margin-bottom:4px}
 .total-label{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:14px}
 .total{font-family:"Manrope",sans-serif;font-size:clamp(42px,6vw,58px);line-height:1.15;margin:4px 0 2px}
-.per{font-size:13px;color:var(--muted)}
 .donut{width:190px;height:190px;border-radius:50%;margin:25px auto 20px;position:relative;background:conic-gradient(#c8c8c8 0 25%,#777 25% 50%,#a48f6c 50% 75%,#444 75% 100%)}
 .donut:after{content:"";position:absolute;inset:19px;background:#101010;border-radius:50%}
 .breakdown{width:100%;text-align:left}
@@ -47,7 +46,7 @@ button:hover{filter:brightness(1.08)}
 .row:last-child{border-bottom:0}
 .key{display:flex;align-items:center;gap:9px;color:#d2d2d2}
 .dot{width:9px;height:9px;border-radius:50%;flex:none}
-.pi{background:#c8c8c8}.tax{background:#777}.ins{background:#a48f6c}.hoa{background:#444}
+.pi{background:#9bc9e8}.tax{background:#9bcbb9}.ins{background:#b7a8d8}.hoa{background:#647fae}
 .row strong{font-weight:600;white-space:nowrap}
 .disclaimer{font-size:11px;color:#858585;text-align:center;margin:22px auto 0;max-width:750px}
 .contact{text-align:center;margin:35px 0 0;padding-top:25px;border-top:1px solid #282828}
@@ -63,7 +62,6 @@ button:hover{filter:brightness(1.08)}
 <header class="site-header">
   <a class="brand" href="https://monepro.com/" aria-label="Monepro home">
     <img class="signature" src="https://rickplutchak.github.io/monepro-website/assets/monepro-signature-logo.png" alt="Rick Plutchak, Monepro">
-    <span class="brand-sub">MONEPRO.COM</span>
   </a>
   <div class="header-rule"></div>
 </header>
@@ -95,7 +93,6 @@ button:hover{filter:brightness(1.08)}
       <h2>Your estimated payment</h2>
       <div class="total-label">Estimated monthly total</div>
       <div class="total" id="payment">$0</div>
-      <div class="per">per month</div>
       <div class="donut" id="donut" role="img" aria-label="Payment breakdown chart"></div>
       <div class="breakdown">
         <div class="row"><span class="key"><i class="dot pi"></i>Principal &amp; interest</span><strong id="piVal">$0</strong></div>
@@ -132,7 +129,7 @@ function calculate(e){
   $("payment").textContent=currency(total);
   $("piVal").textContent=currency(pi); $("taxVal").textContent=currency(tax);
   $("insVal").textContent=currency(ins); $("hoaVal").textContent=currency(hoa);
-  const parts=[pi,tax,ins,hoa], colors=["#c8c8c8","#777777","#a48f6c","#444444"];
+  const parts=[pi,tax,ins,hoa], colors=["#9bc9e8","#9bcbb9","#b7a8d8","#647fae"];
   let cursor=0;
   const stops=parts.map((v,i)=>{const start=cursor;cursor+=total?100*v/total:0;return `${colors[i]} ${start}% ${cursor}%`;});
   $("donut").style.background=`conic-gradient(${stops.join(",")})`;
