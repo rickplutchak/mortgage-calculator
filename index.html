@@ -45,12 +45,12 @@ button:hover{filter:brightness(1.08)}
 .row:last-child{border-bottom:0}
 .key{display:flex;align-items:center;gap:9px;color:#d2d2d2}
 .dot{width:9px;height:9px;border-radius:50%;flex:none}
-.pi{background:#55b8f0}.tax{background:#43c995}.ins{background:#aa86f5}.hoa{background:#416fe0}
+.pi{background:#91bddb}.tax{background:#43c995}.ins{background:#aa86f5}.hoa{background:#416fe0}
 .row strong{font-weight:600;white-space:nowrap}
 .disclaimer{font-size:11px;color:#858585;text-align:center;margin:22px auto 0;max-width:750px}
 .contact{text-align:center;margin:35px 0 0;padding-top:25px;border-top:1px solid #282828}
 .contact p{color:var(--muted);margin:0 0 12px;font-size:14px}
-.phone{display:inline-block;color:#f2e6ce;text-decoration:none;font-size:19px;letter-spacing:.5px}
+.phone{display:inline-block;color:#f2e6ce;text-decoration:none;font-family:"Manrope",sans-serif;font-size:clamp(28px,4vw,36px);font-weight:500;letter-spacing:-.5px;line-height:1.2}
 .footer{text-align:center;color:#929292;font-size:12px;margin-top:22px;line-height:1.9}
 .footer strong{color:#eee;font-weight:500}
 @media(max-width:760px){.wrap{padding:30px 14px 45px}.calculator{grid-template-columns:1fr}.panel{padding:22px}.fields{gap:12px}}
@@ -67,7 +67,6 @@ button:hover{filter:brightness(1.08)}
   <section class="intro">
     <div class="eyebrow">Plan with confidence</div>
     <h1>Mortgage Payment Calculator</h1>
-    <p>Explore an estimated monthly payment, including principal, interest, property taxes, insurance and HOA dues.</p>
   </section>
   <section class="calculator" aria-label="Mortgage payment calculator">
     <div class="panel">
@@ -103,7 +102,7 @@ button:hover{filter:brightness(1.08)}
   <p class="disclaimer">This calculator provides an estimate for educational purposes only. Actual payments may vary and may include additional costs such as mortgage insurance, supplemental taxes, or other fees. This is not a loan offer or commitment to lend. Contact Rick to discuss your situation.</p>
   <section class="contact">
     <p>Questions about your mortgage options?</p>
-    <a class="phone" href="tel:8055010104">Call Rick · 805-501-0104</a>
+    <a class="phone" href="tel:8055010104">805-501-0104</a>
   </section>
   <footer class="footer"><strong>Rick Plutchak</strong><br>Individual NMLS #333242<br><a href="mailto:Rickyp@monepro.com">Rickyp@monepro.com</a><br>Westlake Mortgage Group · Company NMLS #339870</footer>
 </main>
@@ -127,27 +126,41 @@ function calculate(e){
   $("payment").textContent=currency(total);
   $("piVal").textContent=currency(pi); $("taxVal").textContent=currency(tax);
   $("insVal").textContent=currency(ins); $("hoaVal").textContent=currency(hoa);
-  const parts=[pi,tax,ins,hoa], colors=["#55b8f0","#43c995","#aa86f5","#416fe0"];
+  const parts=[pi,tax,ins,hoa], colors=["#91bddb","#43c995","#aa86f5","#416fe0"];
   let cursor=0;
   const gap=1.2;
   const stops=[];
+  const activeCount=parts.filter(x=>x>0).length;
   parts.forEach((v,i)=>{
-    const slice=total?Math.max(0,(100-gap*parts.filter(x=>x>0).length)*v/total):0;
+    const slice=total?Math.max(0,(100-gap*activeCount)*v/total):0;
     if(v>0){
       const start=cursor;
       const end=start+slice;
       stops.push(`${colors[i]} ${start}% ${end}%`);
       cursor=end;
-      if(i<parts.length-1 && parts.slice(i+1).some(x=>x>0)){
+      if(parts.slice(i+1).some(x=>x>0)){
         stops.push(`#101010 ${cursor}% ${cursor+gap}%`);
         cursor+=gap;
       }
     }
   });
+  // Add the final dark separator across the 100%/0% boundary as well.
+  if(activeCount>1) stops.push(`#101010 ${100-gap/2}% 100%`);
   $("donut").style.background=`conic-gradient(${stops.join(",")})`;
   $("donut").setAttribute("aria-label",`Payment breakdown: principal and interest ${currency(pi)}, taxes ${currency(tax)}, insurance ${currency(ins)}, HOA ${currency(hoa)}.`);
 }
 $("calcForm").addEventListener("submit",calculate);
+const moneyFields=["homePrice","downPayment","propertyTaxes","insurance"];
+function formatMoneyField(el){
+  const raw=el.value.replace(/[$,\\s]/g,"");
+  if(raw!=="" && Number.isFinite(Number(raw))) el.value=Number(raw).toLocaleString("en-US");
+}
+moneyFields.forEach(id=>{
+  const el=$(id);
+  formatMoneyField(el);
+  el.addEventListener("focus",()=>{el.value=el.value.replace(/,/g,"");});
+  el.addEventListener("blur",()=>{formatMoneyField(el);if($("error").textContent==="")calculate();});
+});
 document.querySelectorAll("input").forEach(el=>el.addEventListener("change",()=>{if($("error").textContent==="")calculate();}));
 calculate();
 </script>
