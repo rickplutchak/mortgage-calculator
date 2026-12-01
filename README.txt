@@ -1,26 +1,20 @@
-MONEPRO MORTGAGE CALCULATOR — BRAND-MATCHED REFRESH
+MONEPRO MORTGAGE CALCULATOR — CORRECTED VERSION
 
-WHAT'S UPDATED
-- Uses the exact Rick Plutchak / Monepro.com signature artwork deployed in the main
-  Monepro website repository.
-- Matches the main website font families: DM Sans and Manrope.
-- Matches the black/charcoal Monepro palette with restrained silver accents.
-- Color-codes the payment breakdown: principal & interest (soft silver), property
-  taxes (warm bronze), homeowners insurance (slate blue), and HOA (stone gray).
-- Sets the starting interest-rate field to 6.25%.
-- Keeps the calculator responsive and preserves its mortgage payment calculations.
+This replacement index.html fixes the mismatches found in the file you shared:
+- Sets the starting interest rate to 6.25%.
+- Loads the actual Monepro signature logo from the main website assets.
+- Uses DM Sans for body text and Manrope for headings, matching the main website.
 
 HOW TO INSTALL
-1. Open the GitHub repository: rickplutchak/mortgage-calculator.
-2. Open the existing index.html and choose the pencil/Edit button, or use Add file
-   > Upload files.
-3. Replace the repository's index.html with this new index.html.
-4. Commit changes.
-5. Refresh the published calculator. If the browser shows the old version, do a
-   hard refresh (Ctrl+F5).
+1. Open your GitHub repository: https://github.com/rickplutchak/mortgage-calculator
+2. Open the existing index.html in the repository.
+3. Choose the pencil/Edit button.
+4. Replace all existing contents with the contents of this ZIP's index.html.
+   Alternatively, use Add file > Upload files and upload this index.html to the repository root,
+   confirming that it replaces the existing file.
+5. Commit the change to the main branch.
+6. Wait a few minutes, then refresh https://rickplutchak.github.io/mortgage-calculator/
+   with Ctrl+F5 (Windows) to bypass the browser cache.
 
-ASSET NOTE
-The signature artwork is loaded from the public assets folder of the main Monepro
-GitHub Pages site so the calculator uses the same exact logo file. The Google Fonts
-DM Sans and Manrope are loaded from Google Fonts. Those require an internet
-connection. No change has been made to either GitHub repository by creating this ZIP.
+The logo and Google Fonts are loaded from external web addresses and require an internet connection.
+This upload changes only the calculator repository, not the main Monepro website.

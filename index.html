@@ -3,26 +3,29 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <meta name="description" content="Estimate your monthly mortgage payment with the Monepro mortgage calculator.">
 <title>Monepro | Mortgage Calculator</title>
 <style>
 :root{--bg:#050505;--panel:#101010;--panel2:#151515;--line:#303030;--text:#f5f5f3;--muted:#a8a8a8;--silver:#c7c7c7;--accent:#d6c49a}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;line-height:1.5}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;line-height:1.5}
 a{color:var(--silver)}
 .site-header{padding:28px 20px 24px;text-align:center;border-bottom:1px solid #242424;background:linear-gradient(180deg,#111 0%,#050505 100%)}
 .brand{display:inline-flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--text)}
-.signature{font-family:"Brush Script MT","Segoe Script",cursive;font-style:italic;font-size:clamp(38px,6vw,58px);font-weight:500;line-height:1.05;letter-spacing:-1.5px}
+.signature{display:block;width:min(230px,65vw);height:auto;max-height:76px;object-fit:contain}
 .brand-sub{font-size:11px;letter-spacing:5px;margin-top:8px;color:#d1d1d1}
 .header-rule{width:70px;height:1px;background:var(--accent);margin:18px auto 0}
 .wrap{max-width:1120px;margin:0 auto;padding:42px 22px 60px}
 .intro{text-align:center;margin:0 auto 30px;max-width:650px}
 .eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--accent)}
-h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(30px,4vw,42px);margin:8px 0 10px}
+h1{font-family:"Manrope",sans-serif;font-weight:400;font-size:clamp(30px,4vw,42px);margin:8px 0 10px}
 .intro p{color:var(--muted);margin:0}
 .calculator{display:grid;grid-template-columns:minmax(300px,.95fr) minmax(330px,1.05fr);gap:20px}
 .panel{background:linear-gradient(145deg,#141414,#0c0c0c);border:1px solid var(--line);border-radius:14px;padding:28px}
-.panel h2{font-family:Georgia,serif;font-weight:400;font-size:23px;margin:0 0 5px}
+.panel h2{font-family:"Manrope",sans-serif;font-weight:400;font-size:23px;margin:0 0 5px}
 .panel-note{color:var(--muted);font-size:13px;margin:0 0 22px}
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .field{min-width:0}.field.full{grid-column:1/-1}
@@ -35,7 +38,7 @@ button:hover{filter:brightness(1.08)}
 .result-panel{display:flex;flex-direction:column;align-items:center;text-align:center}
 .result-panel h2{margin-bottom:4px}
 .total-label{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:14px}
-.total{font-family:Georgia,serif;font-size:clamp(42px,6vw,58px);line-height:1.15;margin:4px 0 2px}
+.total{font-family:"Manrope",sans-serif;font-size:clamp(42px,6vw,58px);line-height:1.15;margin:4px 0 2px}
 .per{font-size:13px;color:var(--muted)}
 .donut{width:190px;height:190px;border-radius:50%;margin:25px auto 20px;position:relative;background:conic-gradient(#c8c8c8 0 25%,#777 25% 50%,#a48f6c 50% 75%,#444 75% 100%)}
 .donut:after{content:"";position:absolute;inset:19px;background:#101010;border-radius:50%}
@@ -59,7 +62,7 @@ button:hover{filter:brightness(1.08)}
 <body>
 <header class="site-header">
   <a class="brand" href="https://monepro.com/" aria-label="Monepro home">
-    <span class="signature">Rick Plutchak</span>
+    <img class="signature" src="https://rickplutchak.github.io/monepro-website/assets/monepro-signature-logo.png" alt="Rick Plutchak, Monepro">
     <span class="brand-sub">MONEPRO.COM</span>
   </a>
   <div class="header-rule"></div>
@@ -78,7 +81,7 @@ button:hover{filter:brightness(1.08)}
         <div class="fields">
           <div class="field"><label for="homePrice">Home price ($)</label><input id="homePrice" inputmode="decimal" value="500000"></div>
           <div class="field"><label for="downPayment">Down payment ($)</label><input id="downPayment" inputmode="decimal" value="100000"></div>
-          <div class="field"><label for="interestRate">Interest rate (%)</label><input id="interestRate" type="number" min="0" max="30" step=".01" value="7.50"></div>
+          <div class="field"><label for="interestRate">Interest rate (%)</label><input id="interestRate" type="number" min="0" max="30" step=".01" value="6.25"></div>
           <div class="field"><label for="loanTerm">Loan term</label><select id="loanTerm"><option value="30">30-year fixed</option><option value="20">20-year fixed</option><option value="15">15-year fixed</option><option value="10">10-year fixed</option></select></div>
           <div class="field"><label for="propertyTaxes">Annual property taxes ($)</label><input id="propertyTaxes" inputmode="decimal" value="6000"></div>
           <div class="field"><label for="insurance">Annual homeowners insurance ($)</label><input id="insurance" inputmode="decimal" value="1750"></div>
