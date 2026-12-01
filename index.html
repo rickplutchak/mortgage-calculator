@@ -17,7 +17,6 @@ a{color:var(--silver)}
 .brand{display:inline-flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--text)}
 .signature{display:block;width:min(230px,65vw);height:auto;max-height:76px;object-fit:contain}
 .brand-sub{font-size:11px;letter-spacing:5px;margin-top:8px;color:#d1d1d1}
-.header-rule{width:70px;height:1px;background:var(--accent);margin:18px auto 0}
 .wrap{max-width:1120px;margin:0 auto;padding:42px 22px 60px}
 .intro{text-align:center;margin:0 auto 30px;max-width:650px}
 .eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--accent)}
@@ -42,11 +41,11 @@ button:hover{filter:brightness(1.08)}
 .donut{width:190px;height:190px;border-radius:50%;margin:25px auto 20px;position:relative;background:conic-gradient(#c8c8c8 0 25%,#777 25% 50%,#a48f6c 50% 75%,#444 75% 100%)}
 .donut:after{content:"";position:absolute;inset:19px;background:#101010;border-radius:50%}
 .breakdown{width:100%;text-align:left}
-.row{display:flex;justify-content:space-between;align-items:center;padding:12px 2px;border-bottom:1px solid #292929;font-size:14px;gap:10px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:13px 8px;border-bottom:1px solid #454545;font-size:14px;gap:10px}
 .row:last-child{border-bottom:0}
 .key{display:flex;align-items:center;gap:9px;color:#d2d2d2}
 .dot{width:9px;height:9px;border-radius:50%;flex:none}
-.pi{background:#9bc9e8}.tax{background:#9bcbb9}.ins{background:#b7a8d8}.hoa{background:#647fae}
+.pi{background:#55b8f0}.tax{background:#43c995}.ins{background:#aa86f5}.hoa{background:#416fe0}
 .row strong{font-weight:600;white-space:nowrap}
 .disclaimer{font-size:11px;color:#858585;text-align:center;margin:22px auto 0;max-width:750px}
 .contact{text-align:center;margin:35px 0 0;padding-top:25px;border-top:1px solid #282828}
@@ -63,7 +62,6 @@ button:hover{filter:brightness(1.08)}
   <a class="brand" href="https://monepro.com/" aria-label="Monepro home">
     <img class="signature" src="https://rickplutchak.github.io/monepro-website/assets/monepro-signature-logo.png" alt="Rick Plutchak, Monepro">
   </a>
-  <div class="header-rule"></div>
 </header>
 <main class="wrap">
   <section class="intro">
@@ -129,9 +127,23 @@ function calculate(e){
   $("payment").textContent=currency(total);
   $("piVal").textContent=currency(pi); $("taxVal").textContent=currency(tax);
   $("insVal").textContent=currency(ins); $("hoaVal").textContent=currency(hoa);
-  const parts=[pi,tax,ins,hoa], colors=["#9bc9e8","#9bcbb9","#b7a8d8","#647fae"];
+  const parts=[pi,tax,ins,hoa], colors=["#55b8f0","#43c995","#aa86f5","#416fe0"];
   let cursor=0;
-  const stops=parts.map((v,i)=>{const start=cursor;cursor+=total?100*v/total:0;return `${colors[i]} ${start}% ${cursor}%`;});
+  const gap=1.2;
+  const stops=[];
+  parts.forEach((v,i)=>{
+    const slice=total?Math.max(0,(100-gap*parts.filter(x=>x>0).length)*v/total):0;
+    if(v>0){
+      const start=cursor;
+      const end=start+slice;
+      stops.push(`${colors[i]} ${start}% ${end}%`);
+      cursor=end;
+      if(i<parts.length-1 && parts.slice(i+1).some(x=>x>0)){
+        stops.push(`#101010 ${cursor}% ${cursor+gap}%`);
+        cursor+=gap;
+      }
+    }
+  });
   $("donut").style.background=`conic-gradient(${stops.join(",")})`;
   $("donut").setAttribute("aria-label",`Payment breakdown: principal and interest ${currency(pi)}, taxes ${currency(tax)}, insurance ${currency(ins)}, HOA ${currency(hoa)}.`);
 }
